@@ -34,10 +34,14 @@ const tasksSlice = createSlice({
       }
       localStorage.setItem("my_tasks", JSON.stringify(state.items));
     },
+    deleteTask: (state, action) => {
+      state.items = state.items.filter((t) => t.id !== action.payload);
+      localStorage.setItem("my_tasks", JSON.stringify(state.items));
+    },
   },
 });
 
-export const { addTask, toggleTask } = tasksSlice.actions;
+export const { addTask, toggleTask, deleteTask } = tasksSlice.actions;
 
 export const selectAllTasks = (state) => state.tasks.items;
 export const selectActiveTasks = (state) =>
@@ -45,4 +49,5 @@ export const selectActiveTasks = (state) =>
 export const selectCompletedTasks = (state) =>
   state.tasks.items.filter((t) => t.completed);
 
+// Экспортируем редьюсер
 export default tasksSlice.reducer;

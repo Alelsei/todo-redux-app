@@ -1,4 +1,4 @@
-function TaskItem({ task, onToggleTask }) {
+function TaskItem({ task, onToggleTask, onDeleteTask }) {
   return (
     <div
       style={{
@@ -36,17 +36,35 @@ function TaskItem({ task, onToggleTask }) {
           {task.createdAt}
         </span>
       </div>
-      <button
-        onClick={() => onToggleTask(task.id)}
-        style={{
-          background: "none",
-          border: "none",
-          fontSize: "20px",
-          cursor: "pointer",
-        }}
-      >
-        {task.completed ? "✓" : "⭕"}
-      </button>
+
+      <div style={{ display: "flex", gap: "15px", alignItems: "center" }}>
+        {/* Кнопка переключения статуса */}
+        <button
+          onClick={() => onToggleTask(task.id)}
+          style={{
+            background: "none",
+            border: "none",
+            fontSize: "20px",
+            cursor: "pointer",
+          }}
+        >
+          {task.completed ? "✓" : "⭕"}
+        </button>
+
+        {/* Кнопка удаления задачи */}
+        <button
+          onClick={() => onDeleteTask(task.id)}
+          style={{
+            background: "none",
+            border: "none",
+            fontSize: "16px",
+            cursor: "pointer",
+            color: "#dc3545",
+          }}
+        >
+          ❌
+        </button>
+      </div>
     </div>
   );
 }

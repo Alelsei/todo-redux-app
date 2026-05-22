@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import {
   toggleTask,
+  deleteTask,
   selectAllTasks,
   selectActiveTasks,
   selectCompletedTasks,
@@ -21,6 +22,10 @@ function App() {
 
   const handleToggleTask = (id) => {
     dispatch(toggleTask(id));
+  };
+
+  const handleDeleteTask = (id) => {
+    dispatch(deleteTask(id));
   };
 
   const filteredTasks = allTasks.filter((task) => {
@@ -115,6 +120,7 @@ function App() {
               key={task.id}
               task={task}
               onToggleTask={handleToggleTask}
+              onDeleteTask={handleDeleteTask}
             />
           ))
         ) : (
